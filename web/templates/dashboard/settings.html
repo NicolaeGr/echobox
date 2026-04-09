@@ -1,0 +1,41 @@
+{{define "settings.html"}}
+<div class="users-page" x-data="{
+    quality: document.cookie.split('; ').find(row => row.startsWith('audio_quality='))?.split('=')[1] || 'lossless',
+    setQuality(val) {
+        this.quality = val;
+        document.cookie = `audio_quality=${val}; path=/; max-age=31536000`; // 1 year expiry
+        // Reload player stream with new quality if playing
+    }
+}">
+  <h2>Settings</h2>
+  <p>Configure your music player preferences here.</p>
+
+  <div class="settings-section" style="margin-top: 1rem; margin-bottom: 2rem;">
+    <h3>Streaming Quality</h3>
+    <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+      <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+        <input type="radio" name="quality" value="low" x-model="quality" @change="setQuality('low')">
+        <span>Low (128kbps)</span>
+      </label>
+      <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+        <input type="radio" name="quality" value="medium" x-model="quality" @change="setQuality('medium')">
+        <span>Medium (256kbps)</span>
+      </label>
+      <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+        <input type="radio" name="quality" value="lossless" x-model="quality" @change="setQuality('lossless')">
+        <span>Lossless (Original)</span>
+      </label>
+    </div>
+  </div>
+
+  <div style="margin-top: 2rem;">
+    <button class="btn" 
+            hx-get="/dashboard/sync-prompt?view=popup" 
+            hx-target="body" 
+            hx-swap="beforeend"
+            hx-push-url="false">
+      Sync Library
+    </button>
+  </div>
+</div>
+{{end}}

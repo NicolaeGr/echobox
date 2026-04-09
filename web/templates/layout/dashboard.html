@@ -1,0 +1,63 @@
+{{define "dashboard.html"}}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{if .Title}}{{.Title}}{{else}}Dashboard - EchoBox Music{{end}}</title>
+  <link rel="stylesheet" href="{{ ViteAsset "main.css" }}">
+</head>
+<body data-layout="dashboard" hx-ext="preload">
+  <div class="dashboard-container">
+    <aside class="sidebar">
+      <div class="brand">EchoBox Music</div>
+      <nav>
+        <a hx-get="/dashboard" hx-target="#app" hx-push-url="true" hx-swap="innerHTML show:top">Overview</a>
+        <a hx-get="/dashboard/playlists" hx-target="#app" hx-push-url="true" hx-swap="innerHTML show:top">Playlists</a>
+        <a hx-get="/dashboard/albums" hx-target="#app" hx-push-url="true" hx-swap="innerHTML show:top">Albums</a>
+        <a hx-get="/dashboard/artists" hx-target="#app" hx-push-url="true" hx-swap="innerHTML show:top">Artists</a>
+        <a hx-get="/dashboard/settings" hx-target="#app" hx-push-url="true" hx-swap="innerHTML show:top">Settings</a>
+      </nav>
+      <div class="sidebar-footer">
+        <a hx-get="/" hx-target="body" hx-push-url="true" hx-swap="outerHTML">← Back to Main App</a>
+      </div>
+    </aside>
+
+    <main id="app">
+      {{if .PageContent}}
+        {{.PageContent}}
+      {{else}}
+        {{block "content" .}}{{end}}
+      {{end}}
+    </main>
+  </div>
+
+  <!-- Global player UI specifically for dashboard layout -->
+  <div x-data id="dashboard-player" x-show="$store.player.currentSong" class="bottom-bar-player" x-cloak>
+    <div class="progress-bar-container" @click="console.log('seek')">
+      <div class="progress-bar-fill" :style="`width: ${$store.player.progress}%`"></div>
+    </div>
+    <div class="player-controls">
+      <div class="song-info">
+        <span x-text="$store.player.currentSong"></span>
+        <template x-if="$store.player.currentArtistName">
+          <span> - 
+            <a href="#" class="author-link" 
+               @click.prevent="
+                 htmx.ajax('GET', '/dashboard/artists/' + $store.player.currentArtistId + '?view=modal', {target: 'body', swap: 'beforeend'});
+               "
+               x-text="$store.player.currentArtistName"></a>
+          </span>
+        </template>
+      </div>
+      <button @click="$store.player.togglePlay()" class="play-btn">
+        <span x-show="!$store.player.isPlaying">Play</span>
+        <span x-show="$store.player.isPlaying">Pause</span>
+      </button>
+    </div>
+  </div>
+
+  <script type="module" src="{{ ViteAsset "main.js" }}"></script>
+</body>
+</html>
+{{end}}

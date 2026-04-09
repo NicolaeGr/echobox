@@ -1,0 +1,1 @@
+const e={init(){console.log("Player module initialized")},mount(o){console.log("Player module mounted on",o)},unmount(o){console.log("Player module unmounted from",o)},cleanup(){console.log("Player module cleaned up")}};export{e as default};

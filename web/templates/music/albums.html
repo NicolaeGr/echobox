@@ -1,0 +1,30 @@
+{{define "albums.html"}}
+<div class="home-page" x-data>
+  <div class="grid-container">
+    {{range .Albums}}
+    <div class="music-card">
+      <div class="music-card-content">
+        <h3>{{.Title}}</h3>
+        <p>By 
+          <a class="author-link" 
+             hx-get="/dashboard/artists/{{.ArtistID}}?view=modal" 
+             hx-target="body" 
+             hx-swap="beforeend" 
+             hx-push-url="/dashboard/artists/{{.ArtistID}}">
+            {{.ArtistName}}
+          </a>
+        </p>
+        <p style="font-size: 0.8rem; color: #888;">{{len .Songs}} tracks</p>
+        <button class="btn" style="margin-top: 1rem; width: 100%;" 
+                hx-get="/dashboard/albums/{{.ID}}" 
+                hx-target="#app" 
+                hx-swap="innerHTML show:top" 
+                hx-push-url="true">
+          View Album
+        </button>
+      </div>
+    </div>
+    {{end}}
+  </div>
+</div>
+{{end}}

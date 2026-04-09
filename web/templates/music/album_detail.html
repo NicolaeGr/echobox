@@ -1,0 +1,24 @@
+{{define "album_detail.html"}}
+<div class="artist-detail">
+  <h2>{{.Album.Title}}</h2>
+  <p>By 
+    <a class="author-link" 
+       hx-get="/dashboard/artists/{{.Album.ArtistID}}?view=modal" 
+       hx-target="body" 
+       hx-swap="beforeend" 
+       hx-push-url="/dashboard/artists/{{.Album.ArtistID}}">
+      {{.Album.ArtistName}}
+    </a>
+  </p>
+
+  <h3>Tracklist</h3>
+  <ul class="song-list" style="margin-top: 1rem;">
+    {{range .Album.Songs}}
+    <li class="song-row">
+      <span>{{.Title}}</span>
+      <button @click="$store.player.playSong('{{.ID}}', '{{.Title}}', '{{$.Album.ArtistID}}', '{{$.Album.ArtistName}}')">Play</button>
+    </li>
+    {{end}}
+  </ul>
+</div>
+{{end}}

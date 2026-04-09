@@ -1,0 +1,38 @@
+{{define "modal.html"}}
+<div class="modal-overlay" 
+     x-data="{ 
+       isPopped: false,
+       viewType: '{{.ViewType}}',
+       closeModal() { 
+         if (this.isPopped) return;
+         this.isPopped = true;
+         
+         document.body.classList.add('closing-modal');
+         
+         if (this.viewType === 'modal') {
+           // If we are on a page that was pushed via a modal click
+           // we need to go back to the previous actual page.
+           history.back();
+         }
+         
+         $el.remove();
+         // Small delay to ensure the animation check in CSS is decoupled from the immediate body state
+         setTimeout(() => {
+           document.body.classList.remove('closing-modal');
+         }, 100);
+       } 
+     }" 
+     @popstate.window="if(document.getElementById('active-modal')) closeModal()"
+     @keydown.escape.window="closeModal()"
+     @click.self="closeModal()"
+     id="active-modal">
+  <div class="modal-content" @click.stop>
+    <button class="modal-close" @click="closeModal()">&times;</button>
+    {{if .PageContent}}
+      {{.PageContent}}
+    {{else}}
+      {{block "content" .}}{{end}}
+    {{end}}
+  </div>
+</div>
+{{end}}

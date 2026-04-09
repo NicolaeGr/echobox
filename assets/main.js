@@ -1,27 +1,52 @@
-import Alpine from "alpinejs";
 import htmx from "htmx.org";
-
-window.Alpine = Alpine;
-Alpine.start();
+import Alpine from "alpinejs";
+import { ModuleRegistry } from "./js/registry.js";
+import "./js/alpine-player.js";
 
 window.htmx = htmx;
+window.Alpine = Alpine;
+window.ModuleRegistry = ModuleRegistry;
 
-document.body.addEventListener("htmx:afterSwap", (event) => {
-  Alpine.discoverUninitializedComponents(event.target);
-});
+Alpine.start();
 
-function loadPage(url, target = "#app") {
-  htmx.ajax("GET", url, { target });
-  history.pushState(null, "", url);
+async function mountNodes(container) {
+  const elements = container.querySelectorAll("[data-modules]");
+  for (const el of elements) {
+    if (el.dataset.modulesLoaded) continue;
+    // Mark as loading to prevent race condition if Alpine starts before mount is done
+    el.dataset.modulesLoaded = "true";
+    await ModuleRegistry.mount(el);
+  }
 }
 
-window.addEventListener("popstate", () => {
-  loadPage(location.pathname);
+function unmountNodes(container) {
+  const elements = container.querySelectorAll("[data-modules]");
+  for (const el of elements) {
+    ModuleRegistry.unmount(el);
+    delete el.dataset.modulesLoaded;
+  }
+}
+
+document.addEventListener("htmx:beforeSwap", (event) => {
+  if (event.target === document.body || document.body.contains(event.target)) {
+    unmountNodes(event.target);
+  }
 });
 
-document.addEventListener("click", (e) => {
-  const link = e.target.closest("a");
-  if (!link || !link.hasAttribute("data-spa")) return;
-  e.preventDefault();
-  loadPage(link.href);
+document.addEventListener("htmx:afterSwap", (event) => {
+  if (event.target === document.body || document.body.contains(event.target)) {
+    mountNodes(event.target);
+  }
+  const title = event.detail.xhr?.getResponseHeader("X-Page-Title");
+  if (title) {
+    document.title = title;
+  }
+});
+
+document.addEventListener("htmx:historyRestore", (event) => {
+  mountNodes(document.body);
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+  mountNodes(document.body);
 });

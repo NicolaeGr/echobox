@@ -1,0 +1,33 @@
+{{define "sync_prompt.html"}}
+<div class="sync-modal" 
+  data-modules="sync-prompt"
+  data-initial="{{.InitialData}}"
+  data-is-syncing="{{.IsSyncing}}"
+  x-data="{
+    state: $el._syncState || { syncing: false, processed: 0, total: 0, current: 'Loading...', notFound: [] },
+    startSync() { if(this.$el._startSync) this.$el._startSync() }
+  }">
+  <h2>Sync Library</h2>
+  <div x-show="!state.syncing">
+    <p>Songs missing from database: {{.Missing}}</p>
+    <p>New songs found in folder: {{.NewSongs}}</p>
+    <button class="btn" @click="startSync">Start Sync</button>
+  </div>
+  
+  <div x-show="state.syncing">
+    <h3>Sync Progress</h3>
+    <progress max="100" :value="state.total > 0 ? (state.processed / state.total) * 100 : 0" style="width: 100%;"></progress>
+    <p><span x-text="state.processed"></span> / <span x-text="state.total"></span> files processed</p>
+    <p>Current: <span x-text="state.current"></span></p>
+
+    <div x-show="state.notFound.length > 0" style="margin-top: 1rem; color: red;">
+      <h4>Not found in public library:</h4>
+      <ul>
+        <template x-for="item in state.notFound" :key="item">
+          <li x-text="item"></li>
+        </template>
+      </ul>
+    </div>
+  </div>
+</div>
+{{end}}

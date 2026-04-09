@@ -1,0 +1,15 @@
+{{define "home.html"}}
+<div class="home-page" x-data>
+  <h1>EchoBox Music</h1>
+  <p>Your favorite tunes anywhere, anytime.</p>
+  
+  <div class="cta">
+    <button @click="$store.player.playSong('Featured Track')" class="btn">
+      Play Featured Song
+    </button>
+    <a hx-get="/about" hx-target="#app" hx-push-url="true" hx-swap="innerHTML show:top" class="btn btn-secondary">
+      About App
+    </a>
+  </div>
+</div>
+{{end}}

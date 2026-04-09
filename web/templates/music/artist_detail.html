@@ -1,0 +1,16 @@
+{{define "artist_detail.html"}}
+<div class="artist-detail">
+  <h2>{{.Artist.Name}}</h2>
+  <p>Explore all tracks by this artist.</p>
+
+  <h3>Top Songs</h3>
+  <ul class="song-list" style="margin-top: 1rem;">
+    {{range .Artist.Songs}}
+    <li class="song-row">
+      <span>{{.Title}}</span>
+      <button @click="$store.player.playSong('{{.ID}}', '{{.Title}}', '{{$.Artist.ID}}', '{{$.Artist.Name}}')">Play</button>
+    </li>
+    {{end}}
+  </ul>
+</div>
+{{end}}

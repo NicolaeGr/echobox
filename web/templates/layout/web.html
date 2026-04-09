@@ -1,0 +1,57 @@
+{{define "web.html"}}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{if .Title}}{{.Title}}{{else}}EchoBox Music{{end}}</title>
+  <link rel="stylesheet" href="{{ ViteAsset "main.css" }}">
+</head>
+<body data-layout="web" hx-ext="preload">
+  <header>
+    <nav>
+      <a hx-get="/" hx-target="#app" hx-push-url="true" hx-swap="innerHTML show:top">Home</a>
+      <a hx-get="/about" hx-target="#app" hx-push-url="true" hx-swap="innerHTML show:top">About</a>
+      <a hx-get="/dashboard" hx-target="body" hx-push-url="true" hx-swap="outerHTML">Dashboard</a>
+    </nav>
+  </header>
+
+  <main id="app">
+    {{if .PageContent}}
+      {{.PageContent}}
+    {{else}}
+      {{block "content" .}}{{end}}
+    {{end}}
+  </main>
+
+  <!-- Global player UI specifically for web layout -->
+  <div x-data id="web-player" x-show="$store.player.currentSong" class="circle-player" :class="{'playing': $store.player.isPlaying}" x-cloak>
+    <div class="circle-content">
+      <div class="song-info">
+        <span x-text="$store.player.currentSong"></span>
+        <template x-if="$store.player.currentArtistName">
+          <span> - 
+            <a href="#" class="author-link" style="color: lightblue;"
+               @click.prevent="
+                 htmx.ajax('GET', '/dashboard/artists/' + $store.player.currentArtistId + '?view=modal', {target: 'body', swap: 'beforeend'});
+               "
+               x-text="$store.player.currentArtistName"></a>
+          </span>
+        </template>
+      </div>
+      <button @click="$store.player.togglePlay()" class="play-btn">
+        <span x-show="!$store.player.isPlaying">▶</span>
+        <span x-show="$store.player.isPlaying">⏸</span>
+      </button>
+      <div class="progress-ring" :style="`--progress: ${$store.player.progress}%`"></div>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 EchoBox Music</p>
+  </footer>
+
+  <script type="module" src="{{ ViteAsset "main.js" }}"></script>
+</body>
+</html>
+{{end}}

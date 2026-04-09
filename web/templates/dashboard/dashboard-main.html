@@ -1,0 +1,26 @@
+{{define "dashboard-main.html"}}
+<div class="home-page" x-data>
+  <div class="grid-container">
+    {{range .Songs}}
+    <div class="music-card">
+      <div class="music-card-content">
+        <h3>{{.Title}}</h3>
+        <p>
+          <a class="author-link" 
+             hx-get="/dashboard/artists/{{.ArtistID}}?view=modal" 
+             hx-target="body" 
+             hx-swap="beforeend" 
+             hx-push-url="/dashboard/artists/{{.ArtistID}}">
+            {{.ArtistName}}
+          </a>
+        </p>
+        <button class="btn" style="margin-top: 1rem; width: 100%;" 
+                @click="$store.player.playSong('{{.ID}}', '{{.Title}}', '{{.ArtistID}}', '{{.ArtistName}}')">
+          Play
+        </button>
+      </div>
+    </div>
+    {{end}}
+  </div>
+</div>
+{{end}}

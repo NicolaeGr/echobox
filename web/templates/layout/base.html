@@ -1,0 +1,21 @@
+{{define "base.html"}}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{if .Title}}{{.Title}}{{else}}EchoBox Music{{end}}</title>
+  <link rel="stylesheet" href="{{ ViteAsset "main.css" }}">
+</head>
+<body data-layout="base" hx-ext="preload">
+  <div id="app">
+    {{if .PageContent}}
+      {{.PageContent}}
+    {{else}}
+      {{block "content" .}}{{end}}
+    {{end}}
+  </div>
+  <script type="module" src="{{ ViteAsset "main.js" }}"></script>
+</body>
+</html>
+{{end}}

@@ -1,8 +1,52 @@
 {
-  "assets/main.js": {
-    "file": "assets/main-Dbcn1878.js",
-    "name": "main",
-    "src": "assets/main.js",
+  "_alpine-player-CHlU7690.js": {
+    "file": "alpine-player-CHlU7690.js",
+    "name": "alpine-player"
+  },
+  "assets/js/alpine-player.js": {
+    "file": "js/alpine-player.js-C-vHODmS.js",
+    "name": "js/alpine-player.js",
+    "src": "assets/js/alpine-player.js",
+    "isEntry": true,
+    "imports": [
+      "_alpine-player-CHlU7690.js"
+    ]
+  },
+  "assets/js/player.js": {
+    "file": "js/player.js-BpTnKHvv.js",
+    "name": "js/player.js",
+    "src": "assets/js/player.js",
     "isEntry": true
+  },
+  "assets/js/registry.js": {
+    "file": "js/registry.js-BOdqK1oL.js",
+    "name": "js/registry.js",
+    "src": "assets/js/registry.js",
+    "isEntry": true
+  },
+  "assets/js/sync-prompt.js": {
+    "file": "js/sync-prompt.js-DJPt6ZOu.js",
+    "name": "js/sync-prompt.js",
+    "src": "assets/js/sync-prompt.js",
+    "isEntry": true
+  },
+  "assets/main.css": {
+    "file": "main-CkKKb754.css",
+    "src": "assets/main.css",
+    "isEntry": true,
+    "name": "main.css",
+    "names": [
+      "main.css"
+    ]
+  },
+  "assets/main.js": {
+    "file": "main.js-BiGXB-ij.js",
+    "name": "main.js",
+    "src": "assets/main.js",
+    "isEntry": true,
+    "imports": [
+      "_alpine-player-CHlU7690.js",
+      "assets/js/registry.js"
+    ]
   }
 }

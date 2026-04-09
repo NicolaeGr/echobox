@@ -1,0 +1,22 @@
+{{define "artists.html"}}
+<div class="home-page" x-data>
+  <h2>Artists</h2>
+  <div class="grid-container">
+    {{range .Artists}}
+    <div class="music-card">
+      <div class="music-card-content">
+        <h3>{{.Name}}</h3>
+        <p>{{len .Songs}} songs</p>
+        <button class="btn" style="margin-top: 1rem; width: 100%;" 
+                hx-get="/dashboard/artists/{{.ID}}" 
+                hx-target="#app" 
+                hx-swap="innerHTML show:top" 
+                hx-push-url="true">
+          View Details
+        </button>
+      </div>
+    </div>
+    {{end}}
+  </div>
+</div>
+{{end}}

@@ -1,0 +1,34 @@
+{{define "playlists.html"}}
+<div class="users-page" x-data="{ expanded: null }">
+  <h2>Your Playlists</h2>
+  <div class="grid-container">
+    {{range .Playlists}}
+    <div class="music-card" @click="expanded = expanded === '{{.ID}}' ? null : '{{.ID}}'">
+      <div class="music-card-content">
+        <h3>{{.Name}}</h3>
+        <p>By 
+          <a class="author-link" 
+             @click.stop 
+             hx-get="/dashboard/artists/{{.AuthorID}}?view=modal" 
+             hx-target="body" 
+             hx-swap="beforeend" 
+             hx-push-url="/dashboard/artists/{{.AuthorID}}">
+            {{.AuthorName}}
+          </a>
+        </p>
+        <div x-show="expanded === '{{.ID}}'" style="margin-top: 1rem; border-top: 1px solid #eee; padding-top: 0.5rem;" @click.stop x-cloak>
+          <ul class="song-list">
+            {{range .Songs}}
+            <li class="song-row">
+              <span>{{.Title}}</span>
+              <button @click="$store.player.playSong('{{.ID}}', '{{.Title}}', '{{.ArtistID}}', '{{.ArtistName}}')">Play</button>
+            </li>
+            {{end}}
+          </ul>
+        </div>
+      </div>
+    </div>
+    {{end}}
+  </div>
+</div>
+{{end}}
